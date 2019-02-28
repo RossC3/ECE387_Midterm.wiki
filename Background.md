@@ -1,5 +1,34 @@
-## Objective
+### Objective
 
-## Background Information
+### Background Information
+**Gyroscope**
+
+Gyroscopes are sensors that measure angular velocity or the velocity at which something is spinning about a given axis. The three axes of rotation are x, y, and z. The angular velocity output by the Gyroscope is measured in degrees per second or rotations per minute. Unlike Accelerometers, Gyroscopes are unaffected by gravity. While Accelerometers can be used to easily calculate pitch (x) and roll (y), a Gyroscope must be used to calculate yaw (z).
+
+Common Applications:
+
+* Smart Phones
+* Space Navigation
+* Missile Control
+* etc 
+
+
+
+**Accelerometer**
+
+Accelerometers are sensors that can be used to sense static and dynamic acceleration. Examples of these are gravity and quick movements, respectively. Because of its ability to sense gravitational acceleration, an Accelerometer is can be used to calculate angular rotation in the x and y axes. Because of this, Accelerometers are often used as tilt sensors. Accelerometers can also be used as motion sensors from which velocity of movement can be calculated and they can detect freefall.
+
+Common Applications:
+
+* Motion Controllers: Nintendo Switch, Playstation VR, etc...
+* Smart Phones
+* Device Protection
+
+
+**MPU6050**
+
+The chip chosen for this project was the MPU6050 sensor. The MPU6050 can sense motion on 6-axes with its 3-axis Accelerometor and 3 Axis Gyroscope. There is also a built in Digital Motion Processor for reading motion data and a Temperature sensor that can be used to calculate Drift in certain applications.
+
+
 
 
