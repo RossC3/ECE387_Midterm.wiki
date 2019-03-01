@@ -1,13 +1,15 @@
 ### Objective
 
+The goal of this project was to create a library out of python modules that could be used to interact with a gyroscope and accelerometer. Documentation of the setup process and basic tutorials for use were also included for easy use of similar chips. A demo of the device's application as a controller was also created and recorded.
+
 ### Background Information
 **Gyroscope**
 
-Gyroscopes are sensors that measure angular velocity or the velocity at which something is spinning about a given axis. The three axes of rotation are x, y, and z. The angular velocity output by the Gyroscope is measured in degrees per second or rotations per minute. Unlike Accelerometers, Gyroscopes are unaffected by gravity. While Accelerometers can be used to easily calculate pitch (x) and roll (y), a Gyroscope must be used to calculate yaw (z).
+Gyroscopes are sensors that measure angular velocity or the velocity at which something is spinning about a given axis. The three axes of rotation are x, y, and z. The angular velocity output by the gyroscope is measured in degrees per second or rotations per minute. Unlike accelerometers, gyroscopes are unaffected by gravity. While accelerometers can be used to easily calculate pitch (x) and roll (y), a gyroscope must be used to calculate yaw (z).
 
 Common Applications:
 
-* Smart Phones
+* SmartPhones
 * Space Navigation
 * Missile Control
 * etc 
@@ -16,7 +18,7 @@ Common Applications:
 
 **Accelerometer**
 
-Accelerometers are sensors that can be used to sense static and dynamic acceleration. Examples of these are gravity and quick movements, respectively. Because of its ability to sense gravitational acceleration, an Accelerometer is can be used to calculate angular rotation in the x and y axes. Because of this, Accelerometers are often used as tilt sensors. Accelerometers can also be used as motion sensors from which velocity of movement can be calculated and they can detect freefall.
+Accelerometers are sensors that can be used to sense static and dynamic acceleration. Examples of these are gravity and quick movements, respectively. Because of its ability to sense gravitational acceleration, an accelerometer is can be used to calculate angular rotation in the x and y axes. Because of this, accelerometers are often used as tilt sensors. Accelerometers can also be used as motion sensors from which velocity of movement can be calculated and they can detect freefall.
 
 Common Applications:
 
