@@ -29,6 +29,19 @@ Common Applications:
 
 The chip chosen for this project was the MPU6050 sensor. The MPU6050 can sense motion on 6-axes with its 3-axis Accelerometor and 3 Axis Gyroscope. There is also a built in Digital Motion Processor for reading motion data and a Temperature sensor that can be used to calculate Drift in certain applications.
 
+<p align="center">
+<img src="https://github.com/RossC3/ECE387_Midterm/blob/master/MPU6050.png">
+</p>
 
-![MPU6050 Module Courtesy of Fritzing](https://github.com/RossC3/ECE387_Midterm/blob/master/MPU6050.png)
+<p align="center">
+MPU 6050 Module Courtesy of Fritzing
+</p>
 
+Important Pins
+
+* VCC: 5V DC Power Supply Pin
+* GND: Ground Pin
+* SDA: Serial Data Pin
+* SCL: Serial Clock Pin
+* XDA: Serial Data Pin pass through for other I2C devices
+* XCL: Serial Clock Pin pass through for other I2C devices
