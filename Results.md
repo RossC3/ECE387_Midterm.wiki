@@ -25,6 +25,13 @@ Some improvements include:
 * Testing applicability of library to other similar sensors.
 * Better optimization and encapsulation of scripts for easier use
 
+**Learnings**
+
+* Better understanding of memory and space allocation of processor
+* Basic Python programming skills and use of Object Oriented Programming
+* Knowledge of how gyroscopes and accelerometers, uses and functions
+* Understanding about how code libraries can be created and implemented
+
 
 ### Conclusion
 
