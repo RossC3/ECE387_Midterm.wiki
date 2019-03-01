@@ -86,5 +86,11 @@ Functions include:
 This library is designed for ease of use of the programmer, specifically with those who have little python experience in mind. The most complex code to understand is located in Setup.py, which handles reading and writing from the MPU 6050 module. Keeping this in mind, the library was created so that Setup.py never be called by the user, with it being imported by Calculations.py in order to use the data from the gyroscope and accelerometer. Similarly, for many applications just being able to set the sensitivity of the tilt as well as the orientation of the chip is enough to use the MPU 6050 as a controller so TiltControls.py was created. This program uses the more complex functions and calculations of Calculations.py to create a simple controller out of the MPU 6050 module. The flow chart below shows the recommended implementation of the library.
 
 
-  
+<p align="center">
+<img src="https://github.com/RossC3/ECE387_Midterm/blob/master/Implementation%20Flow%20Chart.jpg">
+</p>
+
+<p align="center">
+<b>Library Implementation Flow Chart</b>
+</p>  
 
