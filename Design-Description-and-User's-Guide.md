@@ -95,17 +95,19 @@ This library is designed for ease of use of the programmer, specifically with th
 </p>  
 
 
-**Tips and Tricks**
-* Importing Scripts: If you would like to use functions in another python script simply type **import._ScriptName_** at the top of your script. This will run the imported script so you can use its methods or calculated values.
+### **Tips and Tricks**
+* **Importing Scripts**: If you would like to use functions in another python script simply type **import._ScriptName_** at the top of your script. This will run the imported script so you can use its methods or calculated values.
 
 ```Python
 import Calculations
 ...
 Calculations.getYRotation()
 ```
-* Using TiltControls Script: When the TiltControls Script is imported the orientation and sensitivity of your controller is preset. However, it is recommended that you manually set these parameters so you as a user are aware of these settings and so they can be easily adjusted later. Remember for orientation that 0 means the Y axis is vertical and 1 means the X-axis is vertical in your design.
+* **Using TiltControls Script**: When the TiltControls Script is imported the orientation and sensitivity of your controller is preset. However, it is recommended that you manually set these parameters so you as a user are aware of these settings and so they can be easily adjusted later. Remember for orientation that 0 means the Y axis is vertical and 1 means the X-axis is vertical in your design.
 ```Python
 TiltControls.setOrientation(1) #X is vertical
 TiltControls.setSensitivity(1,1) #Movement at +/- 1 degree
 ```
-* 
+* **Using Setup.py**: Setup.py is designed to never have to be directly accessed by the user. It is highly recommended that you do not change the code within Setup.py as it is crucial for reading the data from the sensor in a useable form. Changing registers for memory allocation can work, but could easily make the code unusable if not planned properly.
+
+* **Interfacing with MPU 6050**: To connect the module to the necessary GPIO ports on the Raspberry Pi, the wires must either be soldered to the MPU 6050 or pins must be soldered to the module. Also, when connecting the module to your microcontroller make sure your Pi is disconnected from its power source. This can lead to a short that can make your Raspberry Pi unusable.
