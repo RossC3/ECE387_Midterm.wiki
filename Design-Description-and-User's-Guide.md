@@ -30,6 +30,17 @@ This script was modified from a script found at [Electronic Wings](http://www.el
 
 Setup.py allocates register space, initializes the necessary pins on the Raspberry Pi and processes all the data from the MPU 6050 module formatting it into useable outputs. The gyroscopic data is converted to degrees per second and the Accelerometer is converted to g's. This module is not meant to be directly interfaced with by the user but is implemented by other modules within the library, but does contain get Methods for all 6 axis values incase a desired implementation calls for it.
 
+Functions include:
+
+* **MPU_Init**: Writes data from MPU 6050 to registers allocated to it at run time.
+* **read_raw_data**: Reads data from the MPU 6050 device based on the address of the component given
+* **getGx**: returns X angular velocity in degrees per second
+* **getGy**: returns Y angular velocity in degrees per second
+* **getGz**: returns Z angular velocity in degrees per second
+* **getAx**: returns X acceleration in G-Force (g)
+* **getAy**: returns Y acceleration in G-Force (g)
+* **getAz**: returns Z acceleration in G-Force (g)
+
 
 **Calculations.py**
 
@@ -37,9 +48,43 @@ Calculations.py imports data from Setup.py and handles calibration of the gyrosc
 
 Calculations.py can be used by other scripts to give the +/- rotation away from zero on both the X and Y axis and also has get methods for each axis' acceleration value converted from g's to meters per second for ease of use.
 
+Functions include:
+
+* **dist**: calculates the distance between two points or values on the  xyz axes
+* **getYRotation**: Outputs +/- Y rotation from approximately zero based on calibration
+* **getXRotation**: Outputs +/- X rotation from approximately zero based on calibration
+* **getZRotation**: Similar to other functions, but is not consistent 100% of the time. Needs further reworking and connection to magnometer to get correct measurements
+* **getXAcceleration**: Returns X acceleration component in m/s
+* **getYAcceleration**: Returns Y acceleration component in m/s
+* **getZAcceleration**: Returns Z acceleration component in m/s
+* **getXG**: Returns X angular velocity in degrees per second
+* **getYG**: Returns Y angular velocity in degrees per second
+* **getZG**: Returns Z angular velocity in degrees per second
+* **resultantForce**: Calculates Magnitude of Resultant Force based on acceleration on all 3 axes and a given mass
+* **calibrate**: Helper method that calls calX() and calY()
+* **calY**: takes a sample of 100 Y rotation values at rest and calculates the average resting angular position on the Y axis
+* **calX**: takes a sample of 100 X rotation values at rest and calculates the average resting angular position on the X axis
+
+
 **TiltControls.py**
 
 TiltControls.py imports data from Calculations.py in order to create methods that output whether the MPU 6050 chip is tilting and on what access it is. When implemented in another script, the orientation of the chip has to be set by the user in order to determine the primary horizontal axis. The methods within the module, e.g. Right() return a boolean in order to tell the user if the chip is tilting to the right or not. The user must also set the tilt sensitivity of the controller. For example, the controls for the demo game included in this wiki are extremely sensitive with the Right() method returning true if the degree of rotation exceeds 1 degree. However in another implementation, such as one focused on monitoring balance, the threshold before Right() returned true would be greatly increased. The idea behind this script was that for many applications like balancing or controlling objects, it would be the only module necessary for the user to use.
+
+Functions include:
+
+* **setOrientation**: Defines whether the X or Y axis is the vertica axis of the Controller with input 0 for Y and 1 for X. The default setting is Y.
+* **setSensitivity**: Defines the degrees of sensitivity before Right, Up, Down, and Left methods return True for tilt in their respective directions. Increasing the inputs decreases sensitivity to Tilt.
+* **Right**: Detects if the controllers tilt is past the +horizontal degree sensitivity
+* **Left**: Detects if the controllers tilt is past the -horizontal degree sensitivity
+* **Up**: Detects if the controllers tilt is past the +vertical degree sensitivity
+* **Down**: Detects if the controllers tilt is past the -vertical degree sensitivity
+
+
+
+### **Software Implementation**
+
+This library is designed for ease of use of the programmer, specifically with those who have little python experience in mind. The most complex code to understand is located in Setup.py, which handles reading and writing from the MPU 6050 module. Keeping this in mind, the library was created so that Setup.py never be called by the user, with it being imported by Calculations.py in order to use the data from the gyroscope and accelerometer. Similarly, for many applications just being able to set the sensitivity of the tilt as well as the orientation of the chip is enough to use the MPU 6050 as a controller so TiltControls.py was created. This program uses the more complex functions and calculations of Calculations.py to create a simple controller out of the MPU 6050 module. The flow chart below shows the recommended implementation of the library.
+
 
   
 
