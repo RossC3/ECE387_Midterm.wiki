@@ -94,3 +94,12 @@ This library is designed for ease of use of the programmer, specifically with th
 <b>Library Implementation Flow Chart</b>
 </p>  
 
+
+**Tips and Tricks**
+* Importing Scripts: If you would like to use functions in another python scipt simply type **import._ScriptName_** at the top of your script. This will run the imported script so you can use it's methods or calculated values.
+
+```Python
+import Calculations
+...
+Calculations.getYRotation()
+```
