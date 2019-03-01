@@ -96,10 +96,16 @@ This library is designed for ease of use of the programmer, specifically with th
 
 
 **Tips and Tricks**
-* Importing Scripts: If you would like to use functions in another python scipt simply type **import._ScriptName_** at the top of your script. This will run the imported script so you can use it's methods or calculated values.
+* Importing Scripts: If you would like to use functions in another python script simply type **import._ScriptName_** at the top of your script. This will run the imported script so you can use its methods or calculated values.
 
 ```Python
 import Calculations
 ...
 Calculations.getYRotation()
 ```
+* Using TiltControls Script: When the TiltControls Script is imported the orientation and sensitivity of your controller is preset. However, it is recommended that you manually set these parameters so you as a user are aware of these settings and so they can be easily adjusted later. Remember for orientation that 0 means the Y axis is vertical and 1 means the X-axis is vertical in your design.
+```Python
+TiltControls.setOrientation(1) #X is vertical
+TiltControls.setSensitivity(1,1) #Movement at +/- 1 degree
+```
+* 
